@@ -48,7 +48,7 @@ Production values in `.env` (already the defaults in `.env.example`):
 | Setting | Value | Why |
 |---|---|---|
 | `APP_ENV` / `APP_DEBUG` | `production` / `false` | Never show stack traces to users |
-| `APP_URL` | `https://your-domain` | Used for links and HTTPS redirection |
+| `APP_URL` | `https://your-domain` | Used for links, HTTPS redirection and the **event QR code** (set it before printing QR posters) |
 | `FORCE_HTTPS` | `true` | Generated URLs use https |
 | `SESSION_SECURE_COOKIE` | `true` | Admin cookie is sent only over HTTPS |
 | `SESSION_SAME_SITE` | `strict` | CSRF hardening |
@@ -124,6 +124,7 @@ Each submission is a single short transaction, and dashboard updates poll a ligh
 |---|---|
 | Per tablet, public API | 240 requests/min |
 | Per tablet, submissions | 20/min |
+| QR phones, submissions | 30/min per network address, 300/min overall |
 | Pairing attempts per IP | 10/min |
 | Admin login per IP | 20/min, plus 5 failures per email+IP → 5-minute lock |
 | Admin API per user | 600/min |

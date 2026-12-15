@@ -16,7 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append(SecurityHeaders::class);
-        $middleware->alias(['tablet' => AuthenticateTablet::class]);
+        $middleware->alias(['tablet' => AuthenticateTablet::class, 'audience' => \App\Http\Middleware\AuthenticateAudience::class]);
         $middleware->redirectGuestsTo('/admin/login');
         // Behind a reverse proxy (nginx/load balancer) so HTTPS and client IPs for rate limiting are detected.
         $middleware->trustProxies(at: env('TRUSTED_PROXIES', '127.0.0.1'));

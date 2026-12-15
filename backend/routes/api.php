@@ -10,18 +10,22 @@ use App\Http\Controllers\Admin\TabletController;
 use App\Http\Controllers\Admin\WrittenFeedbackController;
 use App\Http\Controllers\Public\DeviceController;
 use App\Http\Controllers\Public\FeedbackController;
+use App\Http\Controllers\Public\QrFeedbackController;
+use App\Http\Controllers\Admin\QrController;
 use Illuminate\Support\Facades\Route;
 
 /*
-| Audience portal (tablets). Stateless: no session, no cookies, no IP stored with submissions.
-| Tablets authenticate with the secret device token issued during pairing.
+| Audience portal. Stateless: no session, no cookies, no IP stored with submissions.
+| Tablets authenticate with the secret device token issued during pairing; phones that scanned the
+| event QR code send the QR token (only while QR collection is switched on).
 */
 Route::prefix('public')->group(function () {
     Route::get('health', fn () => response()->json(['ok' => true, 'time' => now()->toIso8601String()]))->middleware('throttle:public');
     Route::get('device', [DeviceController::class, 'status'])->middleware('throttle:public');
     Route::post('device/pair', [DeviceController::class, 'pair'])->middleware('throttle:pairing');
+    Route::get('qr', [QrFeedbackController::class, 'status'])->middleware('throttle:public');
 
-    Route::middleware(['tablet', 'throttle:public'])->group(function () {
+    Route::middleware(['audience', 'throttle:public'])->group(function () {
         Route::get('questionnaire', [FeedbackController::class, 'questionnaire']);
         Route::post('submissions', [FeedbackController::class, 'submit'])->middleware('throttle:submissions');
     });
@@ -73,6 +77,10 @@ Route::prefix('admin')->middleware('web')->group(function () {
         Route::post('tablets/{tablet}/pairing-code', [TabletController::class, 'pairingCode']);
         Route::post('tablets/{tablet}/unpair', [TabletController::class, 'unpair']);
         Route::delete('tablets/{tablet}', [TabletController::class, 'destroy']);
+
+        Route::get('qr', [QrController::class, 'show']);
+        Route::put('qr', [QrController::class, 'update']);
+        Route::post('qr/regenerate', [QrController::class, 'regenerate']);
 
         Route::get('settings', [SettingsController::class, 'show']);
         Route::put('settings', [SettingsController::class, 'update']);

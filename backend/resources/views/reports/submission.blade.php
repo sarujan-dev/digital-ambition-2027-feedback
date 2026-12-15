@@ -11,7 +11,7 @@
   <tr><td class="muted">Government office</td><td>{{ $s->government_office ?? '—' }}</td></tr>
   <tr><td class="muted">Age category</td><td>{{ \App\Support\Catalog::label(\App\Support\Catalog::AGE_CATEGORIES, $s->age_category) }}{{ $s->is_minor ? ' (under 18 – guardian consent recorded)' : '' }}</td></tr>
   <tr><td class="muted">Preferred language</td><td>{{ \App\Support\Catalog::label(\App\Support\Catalog::LANGUAGES, $s->preferred_language) }}</td></tr>
-  <tr><td class="muted">Tablet</td><td>{{ $s->tablet ? $s->tablet->device_code.' – '.$s->tablet->device_name : '—' }}</td></tr>
+  <tr><td class="muted">Collected via</td><td>{{ $s->channel === 'qr' ? 'QR code (participant\'s own phone)' : 'Event tablet'.($s->tablet ? ' '.$s->tablet->device_code.' – '.$s->tablet->device_name : '') }}</td></tr>
   <tr><td class="muted">Submitted</td><td>{{ $s->submitted_at->format('j F Y, H:i:s') }}</td></tr>
   <tr><td class="muted">Questionnaire version</td><td>{{ $s->version?->version_number }}</td></tr>
   <tr><td class="muted">Consent</td><td>@foreach($s->consents as $c){{ ucfirst($c->consent_type) }} consent given (text version {{ $c->consent_text_version }})<br>@endforeach</td></tr>

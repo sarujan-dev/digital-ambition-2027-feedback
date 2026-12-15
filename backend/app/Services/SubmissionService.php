@@ -27,9 +27,9 @@ class SubmissionService
     /**
      * @return array{submission: FeedbackSubmission, duplicate: bool}
      */
-    public function submit(array $input, TabletDevice $tablet): array
+    public function submit(array $input, ?TabletDevice $tablet, string $channel = 'tablet'): array
     {
-        // Idempotent retry: the tablet re-sends the same client_submission_id after a network failure.
+        // Idempotent retry: the tablet or phone re-sends the same client_submission_id after a network failure.
         $clientId = is_string($input['client_submission_id'] ?? null) ? $input['client_submission_id'] : null;
         if ($clientId && ($existing = $this->existingFor($clientId, $tablet))) {
             return ['submission' => $existing, 'duplicate' => true];
@@ -41,7 +41,7 @@ class SubmissionService
         $answers = $this->validateAnswers($input['answers'] ?? [], $version);
 
         try {
-            $submission = DB::transaction(fn () => $this->store($data, $answers, $version, $tablet));
+            $submission = DB::transaction(fn () => $this->store($data, $answers, $version, $tablet, $channel));
         } catch (QueryException $e) {
             // Two identical requests raced: the unique index on client_submission_id let only one through.
             if ($existing = $this->existingFor($data['client_submission_id'], $tablet)) {
@@ -53,10 +53,11 @@ class SubmissionService
         return ['submission' => $submission, 'duplicate' => false];
     }
 
-    private function existingFor(string $clientId, TabletDevice $tablet): ?FeedbackSubmission
+    private function existingFor(string $clientId, ?TabletDevice $tablet): ?FeedbackSubmission
     {
         $existing = FeedbackSubmission::where('client_submission_id', $clientId)->first();
-        if ($existing && $existing->tablet_device_id !== $tablet->id) {
+        // A retry must come from the same tablet (or, for QR phones, again from a QR phone).
+        if ($existing && $existing->tablet_device_id !== $tablet?->id) {
             throw ValidationException::withMessages(['client_submission_id' => 'This submission identifier is already in use.']);
         }
 
@@ -203,7 +204,7 @@ class SubmissionService
         return $clean;
     }
 
-    private function store(array $data, array $answers, QuestionnaireVersion $version, TabletDevice $tablet): FeedbackSubmission
+    private function store(array $data, array $answers, QuestionnaireVersion $version, ?TabletDevice $tablet, string $channel): FeedbackSubmission
     {
         $p = $data['participant'];
         $now = now();
@@ -217,7 +218,8 @@ class SubmissionService
             'age_category' => $p['age_category'],
             'preferred_language' => $p['preferred_language'],
             'is_minor' => $data['is_minor'],
-            'tablet_device_id' => $tablet->id,
+            'tablet_device_id' => $tablet?->id,
+            'channel' => $tablet ? 'tablet' : $channel,
             'questionnaire_version_id' => $version->id,
             'overall_rating' => isset($answers[Catalog::KEY_OVERALL]['value']) ? (int) $answers[Catalog::KEY_OVERALL]['value'] : null,
             'support_level' => $answers[Catalog::KEY_SUPPORT]['value'] ?? null,
@@ -277,7 +279,7 @@ class SubmissionService
             }
         }
 
-        $tablet->forceFill(['last_seen_at' => $now])->save();
+        $tablet?->forceFill(['last_seen_at' => $now])->save();
 
         return $submission;
     }

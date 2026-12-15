@@ -11,7 +11,7 @@ import { useApi } from '../lib/useApi'
 type Row = {
   id: number; reference_number: string; full_name: string; participant_category: string; government_office: string | null
   age_category: string; preferred_language: string; overall_rating: number | null; support_level: string | null; is_minor: boolean
-  submitted_at: string; tablet: { code: string; name: string } | null
+  submitted_at: string; tablet: { code: string; name: string } | null; channel: 'tablet' | 'qr'
 }
 type Page = { data: Row[]; total: number; current_page: number; last_page: number; per_page: number; from: number | null; to: number | null }
 
@@ -65,7 +65,7 @@ export default function Submissions() {
             <table className="w-full min-w-[1100px] text-sm">
               <thead className="bg-navy-900 text-left text-xs uppercase tracking-wide text-white/85">
                 <tr>
-                  {['Reference', 'Participant', 'Category', 'Government office', 'Age', 'Language', 'Rating', 'Support', 'Submitted', 'Tablet', ''].map((h) => <th key={h} className="px-3 py-2.5 font-semibold">{h}</th>)}
+                  {['Reference', 'Participant', 'Category', 'Government office', 'Age', 'Language', 'Rating', 'Support', 'Submitted', 'Source', ''].map((h) => <th key={h} className="px-3 py-2.5 font-semibold">{h}</th>)}
                 </tr>
               </thead>
               <tbody className={loading ? 'opacity-60' : ''}>
@@ -80,7 +80,7 @@ export default function Submissions() {
                     <td className="px-3 py-2.5 tabular-nums">{r.overall_rating ? `★ ${r.overall_rating}` : '—'}</td>
                     <td className="px-3 py-2.5">{r.support_level ? SUPPORT[r.support_level] ?? r.support_level : '—'}</td>
                     <td className="whitespace-nowrap px-3 py-2.5 text-ink-muted">{fmtDate(r.submitted_at)}</td>
-                    <td className="px-3 py-2.5 text-ink-muted">{r.tablet?.code ?? '—'}</td>
+                    <td className="px-3 py-2.5 text-ink-muted">{r.channel === 'qr' ? <Badge tone="teal">QR</Badge> : r.tablet?.code ?? '—'}</td>
                     <td className="px-3 py-2.5"><Link to={`/admin/submissions/${r.id}`} className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-brand-blue hover:bg-brand-blue/10"><Eye className="h-4 w-4" /> View details</Link></td>
                   </tr>
                 ))}

@@ -1,11 +1,15 @@
 import axios, { AxiosError } from 'axios'
-import { getDeviceToken } from './device'
+import { getDeviceToken, getQrToken } from './device'
 
-/** Audience (tablet) API: stateless, authenticated by the device token, no cookies. */
+/** Audience API: stateless, no cookies. Tablets send their device token; QR phones send the event QR token. */
 export const publicApi = axios.create({ baseURL: '/api/public', timeout: 20000, withCredentials: false })
 publicApi.interceptors.request.use((config) => {
   const token = getDeviceToken()
   if (token) config.headers.set('X-Device-Token', token)
+  else {
+    const qr = getQrToken()
+    if (qr) config.headers.set('X-QR-Token', qr)
+  }
   config.headers.set('Accept', 'application/json')
   return config
 })

@@ -32,6 +32,7 @@ class AnalyticsController extends Controller
                 'overall_rating' => $s->overall_rating,
                 'support_level' => $s->support_level,
                 'tablet' => $s->tablet?->device_code,
+                'channel' => $s->channel,
                 'submitted_at' => $s->submitted_at,
             ]);
         $data['pulse'] = $this->analytics->pulse();

@@ -10,7 +10,7 @@
 <h2>Summary</h2>
 <table width="100%" style="border-collapse:separate;border-spacing:2mm">
 <tr>
-  <td class="kpi" width="25%"><div class="kv">{{ $s['total_submissions'] }}</div><div class="kl">Total submissions</div></td>
+  <td class="kpi" width="25%"><div class="kv">{{ $s['total_submissions'] }}</div><div class="kl">Total submissions ({{ $s['via_tablet'] ?? 0 }} tablet · {{ $s['via_qr'] ?? 0 }} QR)</div></td>
   <td class="kpi" width="25%"><div class="kv">{{ $s['public'] }} / {{ $s['government'] }}</div><div class="kl">Public / Government participants</div></td>
   <td class="kpi" width="25%"><div class="kv">{{ $s['average_overall_rating'] ?? '–' }}<span class="small"> / 5</span></div><div class="kl">Average overall rating (n = {{ $s['rated_count'] }})</div></td>
   <td class="kpi" width="25%"><div class="kv">{{ $s['supporters_pct'] !== null ? $s['supporters_pct'].'%' : '–' }}</div><div class="kl">Support the plan ({{ $s['supporters'] }} of {{ $s['support_answered'] }})</div></td>

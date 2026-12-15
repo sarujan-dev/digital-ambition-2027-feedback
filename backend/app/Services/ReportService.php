@@ -89,6 +89,9 @@ class ReportService
         if ($f['office'] ?? null) {
             $parts[] = 'Office: '.$f['office'];
         }
+        if (($f['channel'] ?? []) && count($f['channel']) === 1) {
+            $parts[] = $f['channel'][0] === 'qr' ? 'Collected via QR code' : 'Collected on event tablets';
+        }
         if ($f['from'] ?? null) {
             $parts[] = 'From '.$f['from'];
         }

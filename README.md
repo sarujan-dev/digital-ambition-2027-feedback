@@ -8,6 +8,7 @@ A full-stack application for collecting and analysing public feedback on the Dig
 | Portal | URL | Who | Login |
 |---|---|---|---|
 | **Audience portal** | `/` | Participants, on event tablets | None. Only paired tablets can submit. |
+| **QR feedback** | `/q/<code>` (event QR code) | Participants, on their own phones | None. Works only while QR is switched on. |
 | **Admin portal** | `/admin` | Organisers | Email and password |
 
 ## Features
@@ -20,6 +21,11 @@ A full-stack application for collecting and analysing public feedback on the Dig
 - Submissions are validated on the server inside a transaction. Each gets a unique reference (`DA27-XXX-XXX`), a timestamp and the tablet ID. Duplicates are prevented with an idempotency key, so a retry never creates a second record.
 - An offline banner shows when the connection drops. A failed submit says clearly that it was **not** saved and offers a retry. Success is never shown without server confirmation.
 - "Return to home", "Start over" and the idle timeout all wipe the participant's data from the tablet.
+
+**QR feedback (participants' own phones)**
+- One event QR code (download as PNG or print an A4 poster). Participants scan it and answer the same form on their phones.
+- Organisers can switch it on or off, or replace the code so old posters stop working. Tablets are unaffected.
+- Every response records its source (tablet or QR), with a Source filter on all analysis pages and a column in exports. See [docs/QR_FEEDBACK.md](docs/QR_FEEDBACK.md).
 
 **Admin portal**
 - Secure login: bcrypt hashes, rate limiting, encrypted session cookies, CSRF protection, password change, and no public registration.
@@ -69,6 +75,7 @@ Then open `/admin`, register a tablet under **Tablet Management**, and pair the 
 - [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): production server (nginx, HTTPS, MySQL, backups)
 - [docs/ADMIN_SETUP.md](docs/ADMIN_SETUP.md): creating and managing organiser accounts
 - [docs/TABLET_PROVISIONING.md](docs/TABLET_PROVISIONING.md): preparing event tablets
+- [docs/QR_FEEDBACK.md](docs/QR_FEEDBACK.md): the event QR code for participants' own phones
 - [docs/API.md](docs/API.md): HTTP API reference
 - [docs/TESTING.md](docs/TESTING.md): automated tests and the acceptance checklist
 - Translations: `frontend/src/audience/i18n/{en,ta,si}.ts` (interface) and `backend/resources/questionnaire/questionnaire.json` (questions and options)

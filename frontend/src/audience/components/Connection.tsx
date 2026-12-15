@@ -1,3 +1,4 @@
+import { isQrMode } from '../../lib/device'
 import { WifiOff } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { publicApi } from '../../lib/api'
@@ -40,7 +41,7 @@ export function ConnectionBanner({ online }: { online: boolean }) {
   if (online) return null
   return (
     <div role="status" className="no-print sticky top-0 z-40 flex items-center justify-center gap-3 bg-red-600 px-4 py-3 text-center text-[15px] font-semibold text-white shadow">
-      <WifiOff className="h-5 w-5 shrink-0" aria-hidden /> {t.offline}
+      <WifiOff className="h-5 w-5 shrink-0" aria-hidden /> {isQrMode() ? t.offlinePhone : t.offline}
     </div>
   )
 }

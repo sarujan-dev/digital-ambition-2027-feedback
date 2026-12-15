@@ -9,9 +9,10 @@ cd backend
 php artisan test
 ```
 
-These run against an in-memory SQLite database, so your data is never touched. There are 24 tests (about 295 assertions):
+These run against an in-memory SQLite database, so your data is never touched. There are 31 tests (about 370 assertions):
 
 - **AudienceSubmissionTest (12):** unpaired tablets refused; trilingual questionnaire; transactional storage with snapshots; government office rules (and clearing for public participants); every age band and language; minors policy (guardian consent / not permitted); server-side answer validation; idempotent retries; two tablets submitting independently; disabled tablet and closed portal; single-use pairing codes and token revocation; no cookies on the audience API.
+- **QrFeedbackTest (7):** QR off by default and admin-only; phone submission stored as source "qr" without a tablet; several responses per phone with idempotent retries; disabled and replaced codes refused; closed collection applies to QR; tablets unaffected, with tablet/QR split in analytics, filters and CSV; a QR request cannot reuse a tablet's submission ID.
 - **AdminPortalTest (12):** protected routes; login, logout and rate limiting; password change; analytics matching database records; comparisons with sample sizes; search, filters and detail view; Excel/CSV/PDF exports; CSV formula-injection protection; written feedback search and themes; questionnaire versioning that preserves history; tablet management; settings and admin accounts.
 
 To run them against MySQL as well (recommended before deployment), point the test environment at a **separate, empty** database:

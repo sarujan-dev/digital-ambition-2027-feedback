@@ -16,7 +16,7 @@ Errors use standard status codes:
 
 ## Public API (audience tablets)
 
-There are no cookies or sessions. A paired tablet authenticates with the header `X-Device-Token: <token>`.
+There are no cookies or sessions. A paired tablet authenticates with the header `X-Device-Token: <token>`. A participant's phone that scanned the event QR code sends `X-QR-Token: <token from the QR link>` instead; this is accepted only while QR feedback is switched on. If both headers are sent, the device token wins.
 
 ### `GET /api/public/health`
 Connectivity check for the offline banner. Response: `{ "ok": true, "time": "…" }`
@@ -35,6 +35,11 @@ Exchanges a one-time pairing code for a device token. Limited to 10 per minute p
 Request: `{ "pairing_code": "7KQM-3XHP" }`
 Response: `{ "device_token": "<64 chars>", "device_code": "TAB-01", "device_name": "…" }`. A used, expired or unknown code returns 422.
 
+### `GET /api/public/qr`
+Status of the scanned QR code (send `X-QR-Token`).
+
+`{ "status": "ready" | "closed" | "qr_disabled" | "qr_invalid" }`
+
 ### `GET /api/public/questionnaire` (token required)
 The active questionnaire in all three languages, plus portal settings.
 
@@ -51,7 +56,7 @@ The active questionnaire in all three languages, plus portal settings.
 Question types: `single`, `multiple`, `dropdown`, `rating` (1–5), `text`, `textarea`.
 
 ### `POST /api/public/submissions` (token required)
-Limited to 20 per minute per tablet.
+Limited to 20 per minute per tablet. QR phones are limited to 30 per minute per network address and 300 per minute overall. With a QR token, a disabled QR returns 403 `qr_disabled`, and an old or unknown code returns 401 `qr_invalid`.
 
 ```json
 {
@@ -111,7 +116,7 @@ All other admin endpoints require a signed-in session (otherwise 401) and are li
 ### Common filters
 Analytics, submissions, written-feedback and export endpoints accept these query parameters (lists are comma-separated):
 
-`category` (public,government) · `age` (age keys) · `language` (en,ta,si) · `rating` (1–5) · `support` (option values) · `office` (name; spelling variants are grouped) · `tablet` (id) · `from`, `to` (YYYY-MM-DD)
+`category` (public,government) · `age` (age keys) · `language` (en,ta,si) · `channel` (tablet,qr) · `rating` (1–5) · `support` (option values) · `office` (name; spelling variants are grouped) · `tablet` (id) · `from`, `to` (YYYY-MM-DD)
 
 ### Analytics
 
@@ -174,6 +179,16 @@ If the active version already has submissions, any change is applied to a **new 
 | `POST /api/admin/tablets/{id}/pairing-code` | New pairing code; revokes the current token |
 | `POST /api/admin/tablets/{id}/unpair` | Revoke the token |
 | `DELETE /api/admin/tablets/{id}` | Only if the tablet has no submissions (otherwise 422) |
+
+### QR feedback
+
+| Method & path | Purpose |
+|---|---|
+| `GET /api/admin/qr` | `{ enabled, submissions_open, url, submissions }`. `url` is built from `APP_URL` and is `null` until QR is first switched on |
+| `PUT /api/admin/qr` | `{ "enabled": true \| false }`. Switching on for the first time creates the token |
+| `POST /api/admin/qr/regenerate` | New token: all earlier QR codes stop working |
+
+The analytics summary includes `via_tablet` and `via_qr`. Submission list, detail and recent items include `channel` (`tablet` \| `qr`).
 
 ### Settings and administrators
 

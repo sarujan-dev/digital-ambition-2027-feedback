@@ -42,6 +42,7 @@ class SubmissionController extends Controller
             'is_minor' => $s->is_minor,
             'submitted_at' => $s->submitted_at,
             'tablet' => $s->tablet ? ['code' => $s->tablet->device_code, 'name' => $s->tablet->device_name] : null,
+            'channel' => $s->channel,
         ]);
 
         return response()->json($page);
@@ -77,6 +78,7 @@ class SubmissionController extends Controller
                 'submitted_at' => $submission->submitted_at,
                 'questionnaire_version' => $submission->version?->version_number,
                 'tablet' => $submission->tablet ? ['code' => $submission->tablet->device_code, 'name' => $submission->tablet->device_name] : null,
+                'channel' => $submission->channel,
                 'consents' => $submission->consents->map->only(['consent_type', 'consent_text_version', 'consent_given', 'created_at']),
                 'answers' => $submission->answers->map(fn ($a) => [
                     'question_key' => $a->question_key,

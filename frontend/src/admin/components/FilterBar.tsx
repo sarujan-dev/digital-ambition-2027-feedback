@@ -1,6 +1,6 @@
 import { ChevronDown, Filter, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { AGE, CATEGORY, LANGUAGE, SUPPORT } from '../lib/labels'
+import { AGE, CATEGORY, LANGUAGE, SOURCE, SUPPORT } from '../lib/labels'
 import { isFiltered, type Filters } from '../lib/filters'
 import { useApi } from '../lib/useApi'
 import { inputCls } from './ui'
@@ -52,6 +52,8 @@ export function FilterBar({ filters, set, clear, show = ['category', 'age', 'lan
       {show.includes('language') && <MultiSelect label="Language" options={LANGUAGE} value={filters.language} onChange={(v) => set({ language: v })} />}
       {show.includes('rating') && <MultiSelect label="Rating" options={{ 1: '1', 2: '2', 3: '3', 4: '4', 5: '5' }} value={filters.rating} onChange={(v) => set({ rating: v })} />}
       {show.includes('support') && <MultiSelect label="Support" options={SUPPORT} value={filters.support} onChange={(v) => set({ support: v })} />}
+      {/* How the response was collected; shown on every page so tablet and QR responses can be compared. */}
+      {!fixed.includes('channel') && <MultiSelect label="Source" options={SOURCE} value={filters.channel} onChange={(v) => set({ channel: v })} />}
       {show.includes('office') && (
         <select aria-label="Government office" value={filters.office} onChange={(e) => set({ office: e.target.value })} className={`${inputCls} !h-9 !w-auto max-w-64`}>
           <option value="">Office: All</option>

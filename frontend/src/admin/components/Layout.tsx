@@ -1,7 +1,4 @@
-import {
-  BarChart3, Building2, ClipboardList, FileSpreadsheet, LayoutDashboard, ListChecks, LogOut, Menu, MessageSquareText, Search,
-  Settings, Tablet, UserRound, Users, X,
-} from 'lucide-react'
+import { BarChart3, Building2, ClipboardList, FileSpreadsheet, LayoutDashboard, ListChecks, LogOut, Menu, MessageSquareText, QrCode, Search, Settings, Tablet, UserRound, Users, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import logo from '../../assets/brand/logo-horizontal.svg'
@@ -20,6 +17,7 @@ const NAV = [
   { to: '/admin/reports', label: 'Reports & Exports', icon: FileSpreadsheet },
   { to: '/admin/questions', label: 'Question Management', icon: ListChecks },
   { to: '/admin/tablets', label: 'Tablet Management', icon: Tablet },
+  { to: '/admin/qr', label: 'QR Feedback', icon: QrCode },
   { to: '/admin/settings', label: 'Settings', icon: Settings },
 ]
 

@@ -1,3 +1,4 @@
+import { isQrMode } from '../../lib/device'
 import axios from 'axios'
 import { ArrowLeft, Loader2, Pencil, Send, WifiOff } from 'lucide-react'
 import { useState } from 'react'
@@ -61,7 +62,10 @@ export default function Review() {
         const errs = Object.keys((e.response.data as { errors?: Record<string, string[]> }).errors ?? {})
         const keys = errs.filter((k) => k.startsWith('answers.')).map((k) => k.split('.')[1])
         setState(keys.length ? { kind: 'invalid', keys } : { kind: 'error', message: Object.values((e.response.data as { errors: Record<string, string[]> }).errors).flat()[0] === 'minors_not_permitted' ? t.minorsNotPermitted : t.errFix })
-      } else setState({ kind: 'error', message: t.errServer })
+      } else {
+        const code = axios.isAxiosError(e) ? (e.response?.data as { code?: string } | undefined)?.code : undefined
+        setState({ kind: 'error', message: code === 'qr_invalid' ? t.qrInvalid : code === 'qr_disabled' ? t.qrDisabled : t.errServer })
+      }
     }
   }
 
@@ -139,7 +143,7 @@ export default function Review() {
 
       {state.kind === 'network' && (
         <div role="alert" className="mb-4 flex items-start gap-3 rounded-2xl bg-red-50 p-5 text-red-800 ring-1 ring-red-200">
-          <WifiOff className="mt-0.5 h-6 w-6 shrink-0" aria-hidden /><p className="text-[17px] font-semibold">{t.offlineSubmit}</p>
+          <WifiOff className="mt-0.5 h-6 w-6 shrink-0" aria-hidden /><p className="text-[17px] font-semibold">{isQrMode() ? t.offlineSubmitPhone : t.offlineSubmit}</p>
         </div>
       )}
       {(state.kind === 'invalid' || state.kind === 'error') && (

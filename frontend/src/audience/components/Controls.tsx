@@ -29,10 +29,10 @@ export function ChoiceCard({ selected, onSelect, title, description, icon, multi
   )
 }
 
-/** Five-point scale with a label under each point. */
+/** Five-point scale: a row of five on tablets (sm and up), a vertical list on narrow phone screens. */
 export function RatingScale({ value, onChange, labels, name }: { value: string | null; onChange: (v: string) => void; labels: string[]; name: string }) {
   return (
-    <div role="radiogroup" aria-label={name} className="grid grid-cols-5 gap-2 sm:gap-3">
+    <div role="radiogroup" aria-label={name} className="grid grid-cols-1 gap-2 sm:grid-cols-5 sm:gap-3">
       {labels.map((label, i) => {
         const v = String(i + 1)
         const active = value === v
@@ -45,15 +45,15 @@ export function RatingScale({ value, onChange, labels, name }: { value: string |
             aria-checked={active}
             aria-label={`${v} – ${label}`}
             onClick={() => onChange(v)}
-            className={`flex min-h-32 flex-col items-center justify-start gap-2 rounded-2xl border-2 px-1.5 py-4 text-center transition active:scale-[0.98] ${
+            className={`flex min-h-14 flex-row items-center justify-start gap-3 rounded-2xl border-2 px-4 py-2.5 text-left transition active:scale-[0.98] sm:min-h-32 sm:flex-col sm:gap-2 sm:px-1.5 sm:py-4 sm:text-center ${
               active ? 'border-gold-500 bg-gold-400/15 shadow-md shadow-gold-500/20' : 'border-navy-900/10 bg-white hover:border-gold-500/50'
             }`}
           >
-            <span className={`grid h-12 w-12 place-items-center rounded-full text-xl font-bold ${active ? 'sun-gradient text-navy-900' : filled ? 'bg-gold-400/30 text-navy-900' : 'bg-mist text-navy-900/70'}`}>
+            <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full text-lg font-bold sm:h-12 sm:w-12 sm:text-xl ${active ? 'sun-gradient text-navy-900' : filled ? 'bg-gold-400/30 text-navy-900' : 'bg-mist text-navy-900/70'}`}>
               {v}
             </span>
-            <Star className={`h-4 w-4 ${filled ? 'fill-gold-500 text-gold-500' : 'text-navy-900/20'}`} aria-hidden />
-            <span className="text-[13px] font-medium leading-tight text-navy-900 sm:text-sm">{label}</span>
+            <Star className={`h-4 w-4 shrink-0 ${filled ? 'fill-gold-500 text-gold-500' : 'text-navy-900/20'}`} aria-hidden />
+            <span className="text-[15px] font-medium leading-tight text-navy-900 sm:text-sm">{label}</span>
           </button>
         )
       })}

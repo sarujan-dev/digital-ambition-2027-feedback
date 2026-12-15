@@ -1,4 +1,5 @@
-import { CheckCircle2, Home } from 'lucide-react'
+import { CheckCircle2, Home, RotateCcw } from 'lucide-react'
+import { isQrMode } from '../../lib/device'
 import { useEffect, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { Logo } from '../components/Brand'
@@ -10,7 +11,9 @@ export default function Success() {
   const { t } = useI18n()
   const fb = useFeedback()
   const navigate = useNavigate()
-  const seconds = fb.settings?.success_auto_reset_seconds ?? 90
+  // On a participant's own phone there is no next person waiting: no automatic return.
+  const qr = isQrMode()
+  const seconds = qr ? 0 : fb.settings?.success_auto_reset_seconds ?? 90
   const [left, setLeft] = useState(seconds)
 
   const home = () => { fb.reset(); navigate('/', { replace: true }) }
@@ -41,7 +44,10 @@ export default function Success() {
           <p className="mt-1 font-mono text-3xl font-bold tracking-widest text-gold-300" aria-live="polite">{fb.reference}</p>
         </div>
         <div className="mt-10">
-          <PrimaryButton onClick={home} className="min-w-72 text-xl"><Home className="h-6 w-6" aria-hidden /> {t.returnHome}</PrimaryButton>
+          {qr
+            ? <PrimaryButton onClick={home} className="min-w-72 text-xl"><RotateCcw className="h-6 w-6" aria-hidden /> {t.submitAnother}</PrimaryButton>
+            : <PrimaryButton onClick={home} className="min-w-72 text-xl"><Home className="h-6 w-6" aria-hidden /> {t.returnHome}</PrimaryButton>}
+          {qr && <p className="mt-4 text-sm text-white/60">{t.qrDone}</p>}
           {seconds > 0 && <p className="mt-4 text-sm text-white/60">{fmt(t.autoReturn, { s: left })}</p>}
         </div>
       </div>

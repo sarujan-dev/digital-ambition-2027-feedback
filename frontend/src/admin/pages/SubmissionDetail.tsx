@@ -11,7 +11,7 @@ type Detail = {
   submission: {
     id: number; reference_number: string; full_name: string; participant_category: string; government_office: string | null; age_category: string
     preferred_language: string; is_minor: boolean; submitted_at: string; questionnaire_version: number; consent_status: string
-    tablet: { code: string; name: string } | null; consents: { consent_type: string; consent_text_version: string; consent_given: boolean; created_at: string }[]
+    tablet: { code: string; name: string } | null; channel: 'tablet' | 'qr'; consents: { consent_type: string; consent_text_version: string; consent_given: boolean; created_at: string }[]
     answers: Answer[]
   }
   prev_id: number | null; next_id: number | null
@@ -33,7 +33,7 @@ export default function SubmissionDetail() {
     ['Government office', s.government_office ?? '—'],
     ['Age category', <>{AGE[s.age_category]} {s.is_minor && <Badge tone="teal">Under 18 · guardian consent</Badge>}</>],
     ['Preferred language', LANGUAGE[s.preferred_language]],
-    ['Tablet', s.tablet ? `${s.tablet.code} – ${s.tablet.name}` : '—'],
+    ['Collected via', s.channel === 'qr' ? 'QR code (participant’s own phone)' : `Event tablet${s.tablet ? ` ${s.tablet.code} – ${s.tablet.name}` : ''}`],
     ['Submission reference', <span className="font-mono font-semibold">{s.reference_number}</span>],
     ['Submitted', fmtDate(s.submitted_at)],
     ['Questionnaire version', `v${s.questionnaire_version}`],

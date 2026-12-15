@@ -19,7 +19,7 @@ export default function Dashboard() {
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Total participants" value={s.total_participants} icon={<UsersRound className="h-5 w-5" />} hint="One participant per submission (no accounts)" accent="navy" />
-        <StatCard label="Total submissions" value={s.total_submissions} icon={<ClipboardList className="h-5 w-5" />} hint={`${s.today} today`} />
+        <StatCard label="Total submissions" value={s.total_submissions} icon={<ClipboardList className="h-5 w-5" />} hint={`${s.today} today · ${s.via_tablet} on tablets · ${s.via_qr} via QR`} />
         <StatCard label="Public participants" value={s.public} icon={<Users className="h-5 w-5" />} hint={s.total_submissions ? `${Math.round((100 * s.public) / s.total_submissions)}% of total` : undefined} />
         <StatCard label="Government participants" value={s.government} icon={<Building2 className="h-5 w-5" />} hint={s.total_submissions ? `${Math.round((100 * s.government) / s.total_submissions)}% of total` : undefined} accent="gold" />
         <StatCard label="Average overall rating" value={s.average_overall_rating !== null ? <>{s.average_overall_rating.toFixed(2)}<span className="text-base font-medium text-ink-muted"> / 5</span></> : '—'} icon={<Star className="h-5 w-5" />} hint={`n = ${s.rated_count}`} accent="gold" />
@@ -59,7 +59,7 @@ export default function Dashboard() {
                   <Link to={`/admin/submissions/${r.id}`} className="flex items-center justify-between gap-3 py-2.5 hover:bg-mist/60">
                     <div className="min-w-0">
                       <p className="font-mono text-sm font-semibold text-navy-900">{r.reference_number}</p>
-                      <p className="text-xs text-ink-muted">{fmtDate(r.submitted_at)} · {r.tablet ?? '—'}</p>
+                      <p className="text-xs text-ink-muted">{fmtDate(r.submitted_at)} · {r.channel === 'qr' ? 'QR (phone)' : r.tablet ?? '—'}</p>
                     </div>
                     <div className="flex shrink-0 flex-col items-end gap-1">
                       <Badge tone={r.participant_category === 'government' ? 'gold' : 'blue'}>{CATEGORY[r.participant_category]}</Badge>

@@ -28,3 +28,6 @@ export function fmtDate(s: string | null | undefined, withTime = true) {
   const d = new Date(s)
   return d.toLocaleString('en-GB', withTime ? { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' } : { day: '2-digit', month: 'short', year: 'numeric' })
 }
+
+/** How a response was collected. */
+export const SOURCE: Record<string, string> = { tablet: 'Event tablets', qr: 'QR code (phones)' }

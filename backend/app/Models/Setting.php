@@ -24,6 +24,10 @@ class Setting extends Model
         'consent_text_version' => '2026-12-v1',
         'success_auto_reset_seconds' => 90,
         'idle_reset_minutes' => 10,
+        // QR feedback: participants scan one event QR code and answer on their own phone.
+        // Off until an organiser switches it on; regenerating the token invalidates printed/old codes.
+        'qr_enabled' => false,
+        'qr_token' => '',
     ];
 
     public static function allValues(): array

@@ -29,6 +29,7 @@ class AnalyticsService
             'support' => $list($in['support'] ?? null),
             'office' => is_string($in['office'] ?? null) && $in['office'] !== '' ? mb_substr($in['office'], 0, 190) : null,
             'tablet' => isset($in['tablet']) && is_numeric($in['tablet']) ? (int) $in['tablet'] : null,
+            'channel' => array_values(array_intersect($list($in['channel'] ?? null), ['tablet', 'qr'])),
             'from' => self::date($in['from'] ?? null),
             'to' => self::date($in['to'] ?? null),
         ];
@@ -62,6 +63,9 @@ class AnalyticsService
         }
         if ($f['tablet'] ?? null) {
             $q->where('tablet_device_id', $f['tablet']);
+        }
+        if ($f['channel'] ?? []) {
+            $q->whereIn('channel', $f['channel']);
         }
         if ($f['from'] ?? null) {
             $q->where('submitted_at', '>=', CarbonImmutable::parse($f['from'])->startOfDay());
@@ -125,7 +129,8 @@ class AnalyticsService
             COUNT(overall_rating) as rated,
             SUM(CASE WHEN support_level IN ('strongly_support','support') THEN 1 ELSE 0 END) as supporters,
             COUNT(support_level) as support_answered,
-            SUM(CASE WHEN is_minor = 1 THEN 1 ELSE 0 END) as minors
+            SUM(CASE WHEN is_minor = 1 THEN 1 ELSE 0 END) as minors,
+            SUM(CASE WHEN channel = 'qr' THEN 1 ELSE 0 END) as qr_count
         ")->toBase()->first();
 
         $total = (int) $row->total;
@@ -145,6 +150,8 @@ class AnalyticsService
             'support_answered' => (int) $row->support_answered,
             'institutions' => count($this->offices($f)),
             'minors' => (int) $row->minors,
+            'via_qr' => (int) $row->qr_count,
+            'via_tablet' => $total - (int) $row->qr_count,
             'today' => $this->query($f)->where('submitted_at', '>=', now()->startOfDay())->count(),
         ];
     }

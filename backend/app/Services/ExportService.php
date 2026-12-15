@@ -27,7 +27,7 @@ class ExportService
     public function header(): array
     {
         $base = ['Reference', 'Submitted at', 'Full name', 'Participant category', 'Government office', 'Age category',
-            'Preferred language', 'Under 18', 'Tablet', 'Questionnaire version', 'Overall rating', 'Support level'];
+            'Preferred language', 'Under 18', 'Source', 'Tablet', 'Questionnaire version', 'Overall rating', 'Support level'];
         $q = [];
         foreach ($this->questionColumns() as $key => $text) {
             $q[] = $text;
@@ -54,6 +54,7 @@ class ExportService
                 Catalog::label(Catalog::AGE_CATEGORIES, $s->age_category),
                 Catalog::label(Catalog::LANGUAGES, $s->preferred_language),
                 $s->is_minor ? 'Yes' : 'No',
+                $s->channel === 'qr' ? 'QR code (own phone)' : 'Event tablet',
                 $s->tablet?->device_code ?? '',
                 $s->version?->version_number ?? '',
                 $s->overall_rating ?? '',

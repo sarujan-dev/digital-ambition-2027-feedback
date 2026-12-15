@@ -16,6 +16,7 @@ import WrittenFeedback from './pages/WrittenFeedback'
 import Reports from './pages/Reports'
 import Questions from './pages/Questions'
 import Tablets from './pages/Tablets'
+import QrFeedback from './pages/QrFeedback'
 import SettingsPage from './pages/Settings'
 
 function Protected() {
@@ -45,6 +46,7 @@ export default function AdminApp() {
           <Route path="reports" element={<Reports />} />
           <Route path="questions" element={<Questions />} />
           <Route path="tablets" element={<Tablets />} />
+          <Route path="qr" element={<QrFeedback />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="*" element={<Navigate to="dashboard" replace />} />
         </Route>

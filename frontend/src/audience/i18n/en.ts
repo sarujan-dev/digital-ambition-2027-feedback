@@ -106,6 +106,13 @@ export const en = {
   idleTitle: 'Are you still there?',
   idleBody: 'For privacy, this form will be cleared in {s} seconds if there is no activity.',
   idleContinue: "I'm still here",
+  // QR feedback on participants' own phones
+  offlinePhone: 'No connection to the server. Your answers are kept on this device – you can try again when the connection is back.',
+  offlineSubmitPhone: 'Your feedback has NOT been submitted yet because the connection failed. Your answers are safe on this device. Please tap Submit again.',
+  qrInvalid: 'This QR code is no longer valid. Please scan the latest QR code displayed at the event.',
+  qrDisabled: 'Feedback by QR code is not available right now. Please use one of the event tablets or ask an organiser.',
+  submitAnother: 'SUBMIT ANOTHER RESPONSE',
+  qrDone: 'You can now close this page.',
 }
 
 export type Strings = typeof en

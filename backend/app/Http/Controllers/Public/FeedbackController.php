@@ -25,9 +25,9 @@ class FeedbackController extends Controller
             return response()->json(['code' => 'closed', 'message' => 'Feedback collection is currently closed.'], 403);
         }
 
-        ['submission' => $s, 'duplicate' => $duplicate] = $service->submit($request->all(), $request->attributes->get('tablet'));
+        ['submission' => $s, 'duplicate' => $duplicate] = $service->submit($request->all(), $request->attributes->get('tablet'), (string) $request->attributes->get('channel', 'tablet'));
 
-        // Only the reference is returned: no personal data is echoed back to the tablet.
+        // Only the reference is returned: no personal data is echoed back to the device.
         return response()->json([
             'reference_number' => $s->reference_number,
             'submitted_at' => $s->submitted_at->toIso8601String(),
