@@ -1,0 +1,17 @@
+# Built frontend (produced by `npm run build` in frontend/, see docs/DEPLOYMENT.md)
+/backend/public/app/
+
+# Local data and secrets
+.env
+*.sqlite
+*.sqlite-*
+/backend/storage/app/backups/
+
+# Dependencies and test output
+node_modules/
+/e2e/shots/
+/e2e/downloads/
+
+# Starter-kit instructions for AI tools (not part of the project)
+/backend/CLAUDE.md
+/backend/AGENTS.md

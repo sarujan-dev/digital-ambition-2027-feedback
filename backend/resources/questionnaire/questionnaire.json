@@ -1,0 +1,179 @@
+{
+  "title": "Digital Ambition 2027 – Public Consultation",
+  "scales": {
+    "addresses": [
+      {"value": "1", "label": {"en": "Not at all", "ta": "சிறிதும் இல்லை", "si": "කිසිසේත් නැත"}},
+      {"value": "2", "label": {"en": "Slightly", "ta": "சிறிதளவு", "si": "සුළු වශයෙන්"}},
+      {"value": "3", "label": {"en": "Moderately", "ta": "மிதமாக", "si": "මධ්‍යස්ථව"}},
+      {"value": "4", "label": {"en": "Very well", "ta": "மிகவும் சிறப்பாக", "si": "ඉතා හොඳින්"}},
+      {"value": "5", "label": {"en": "Extremely well", "ta": "மிகச் சிறப்பாக", "si": "අතිශයින් හොඳින්"}}
+    ],
+    "importance": [
+      {"value": "1", "label": {"en": "Not important", "ta": "முக்கியமில்லை", "si": "වැදගත් නොවේ"}},
+      {"value": "2", "label": {"en": "Slightly important", "ta": "சற்று முக்கியம்", "si": "මඳක් වැදගත්"}},
+      {"value": "3", "label": {"en": "Moderately important", "ta": "ஓரளவு முக்கியம்", "si": "මධ්‍යස්ථව වැදගත්"}},
+      {"value": "4", "label": {"en": "Very important", "ta": "மிகவும் முக்கியம்", "si": "ඉතා වැදගත්"}},
+      {"value": "5", "label": {"en": "Extremely important", "ta": "மிக மிக முக்கியம்", "si": "අතිශයින් වැදගත්"}}
+    ],
+    "quality": [
+      {"value": "1", "label": {"en": "Very poor", "ta": "மிக மோசம்", "si": "ඉතා දුර්වලයි"}},
+      {"value": "2", "label": {"en": "Poor", "ta": "மோசம்", "si": "දුර්වලයි"}},
+      {"value": "3", "label": {"en": "Average", "ta": "சராசரி", "si": "සාමාන්‍යයි"}},
+      {"value": "4", "label": {"en": "Good", "ta": "நன்று", "si": "හොඳයි"}},
+      {"value": "5", "label": {"en": "Excellent", "ta": "மிகச் சிறப்பு", "si": "විශිෂ්ටයි"}}
+    ]
+  },
+  "sections": [
+    {
+      "key": "A",
+      "title": {"en": "Understanding Existing Challenges", "ta": "தற்போதைய சவால்களைப் புரிந்துகொள்ளுதல்", "si": "පවතින අභියෝග අවබෝධ කර ගැනීම"},
+      "questions": [
+        {"key": "plan_addresses_problems", "type": "rating", "required": true, "scale": "addresses",
+         "text": {"en": "How well does the Digital Ambition 2027 plan address the problems you experience or observe?",
+                  "ta": "நீங்கள் அனுபவிக்கும் அல்லது அவதானிக்கும் பிரச்சினைகளை Digital Ambition 2027 திட்டம் எவ்வளவு சிறப்பாகக் கையாள்கிறது?",
+                  "si": "ඔබ අත්විඳින හෝ නිරීක්ෂණය කරන ගැටලු Digital Ambition 2027 සැලැස්ම කොතරම් හොඳින් ආමන්ත්‍රණය කරයිද?"}},
+        {"key": "challenges", "type": "multiple", "required": true,
+         "text": {"en": "Which challenges do you think require the most attention?",
+                  "ta": "எந்தச் சவால்களுக்கு அதிக கவனம் தேவை என்று நீங்கள் நினைக்கிறீர்கள்?",
+                  "si": "වැඩි අවධානයක් අවශ්‍ය යැයි ඔබ සිතන අභියෝග මොනවාද?"},
+         "description": {"en": "Select all that apply.", "ta": "பொருந்தும் அனைத்தையும் தெரிவுசெய்யவும்.", "si": "අදාළ සියල්ල තෝරන්න."},
+         "options": [
+           {"value": "paper_processes", "label": {"en": "Paper-based processes and manual files", "ta": "காகித அடிப்படையிலான செயல்முறைகளும் கைமுறைக் கோப்புகளும்", "si": "කඩදාසි පදනම් වූ ක්‍රියාවලි සහ අතින් පවත්වාගෙන යන ලිපිගොනු"}},
+           {"value": "repeated_information", "label": {"en": "Repeatedly providing the same information", "ta": "ஒரே தகவலை மீண்டும் மீண்டும் வழங்க வேண்டியிருத்தல்", "si": "එකම තොරතුරු නැවත නැවත ලබා දීමට සිදුවීම"}},
+           {"value": "poor_communication", "label": {"en": "Poor communication between government offices", "ta": "அரச அலுவலகங்களுக்கிடையே மோசமான தொடர்பாடல்", "si": "රජයේ කාර්යාල අතර දුර්වල සන්නිවේදනය"}},
+           {"value": "data_privacy", "label": {"en": "Data protection and privacy concerns", "ta": "தரவுப் பாதுகாப்பு மற்றும் தனியுரிமை தொடர்பான கவலைகள்", "si": "දත්ත ආරක්ෂාව සහ පෞද්ගලිකත්වය පිළිබඳ ගැටලු"}},
+           {"value": "staff_digital_skills", "label": {"en": "Lack of digital skills among staff", "ta": "பணியாளர்களிடையே டிஜிட்டல் திறன் குறைபாடு", "si": "කාර්ය මණ්ඩලය අතර ඩිජිටල් කුසලතා නොමැතිකම"}},
+           {"value": "knowledge_loss", "label": {"en": "Loss of knowledge when officers are transferred", "ta": "அலுவலர்கள் இடமாற்றம் செய்யப்படும்போது அறிவு இழக்கப்படுதல்", "si": "නිලධාරීන් ස්ථාන මාරු වූ විට දැනුම අහිමි වීම"}},
+           {"value": "infrastructure", "label": {"en": "Lack of reliable digital infrastructure", "ta": "நம்பகமான டிஜிட்டல் உட்கட்டமைப்பு இன்மை", "si": "විශ්වාසදායක ඩිජිටල් යටිතල පහසුකම් නොමැතිකම"}},
+           {"value": "limited_access", "label": {"en": "Limited access to digital government services", "ta": "டிஜிட்டல் அரச சேவைகளுக்கான மட்டுப்படுத்தப்பட்ட அணுகல்", "si": "ඩිජිටල් රාජ්‍ය සේවා සඳහා සීමිත ප්‍රවේශය"}},
+           {"value": "language_accessibility", "label": {"en": "Language and accessibility barriers", "ta": "மொழி மற்றும் அணுகல்தன்மைத் தடைகள்", "si": "භාෂා සහ ප්‍රවේශ්‍යතා බාධක"}},
+           {"value": "other", "other": true, "label": {"en": "Other", "ta": "வேறு", "si": "වෙනත්"}}
+         ]}
+      ]
+    },
+    {
+      "key": "B",
+      "title": {"en": "Evaluating the Proposed Plan", "ta": "முன்மொழியப்பட்ட திட்டத்தை மதிப்பீடு செய்தல்", "si": "යෝජිත සැලැස්ම ඇගයීම"},
+      "questions": [
+        {"key": "initiatives", "type": "multiple", "required": true,
+         "text": {"en": "Which proposed initiative do you think will have the greatest positive impact?",
+                  "ta": "எந்த முன்மொழியப்பட்ட முயற்சி மிகப்பெரிய நேர்மறையான தாக்கத்தை ஏற்படுத்தும் என்று நீங்கள் நினைக்கிறீர்கள்?",
+                  "si": "විශාලතම ධනාත්මක බලපෑමක් ඇති කරනු ඇතැයි ඔබ සිතන යෝජිත මුලපිරීම කුමක්ද?"},
+         "description": {"en": "Select all that apply.", "ta": "பொருந்தும் அனைத்தையும் தெரிவுசெய்யவும்.", "si": "අදාළ සියල්ල තෝරන්න."},
+         "options": [
+           {"value": "single_login", "label": {"en": "Single login and shared digital services", "ta": "ஒற்றை உள்நுழைவு மற்றும் பகிரப்பட்ட டிஜிட்டல் சேவைகள்", "si": "තනි පිවිසුම සහ හවුල් ඩිජිටල් සේවා"}},
+           {"value": "allspark", "label": {"en": "ALLSPARK shared digital foundation", "ta": "ALLSPARK பகிரப்பட்ட டிஜிட்டல் அடித்தளம்", "si": "ALLSPARK හවුල් ඩිජිටල් පදනම"}},
+           {"value": "document_management", "label": {"en": "Digital document and letter management", "ta": "டிஜிட்டல் ஆவணம் மற்றும் கடித முகாமைத்துவம்", "si": "ඩිජිටල් ලේඛන සහ ලිපි කළමනාකරණය"}},
+           {"value": "online_certificates", "label": {"en": "Online certificate services", "ta": "இணையவழிச் சான்றிதழ் சேவைகள்", "si": "මාර්ගගත සහතික සේවා"}},
+           {"value": "online_leave", "label": {"en": "Online leave applications", "ta": "இணையவழி விடுமுறை விண்ணப்பங்கள்", "si": "මාර්ගගත නිවාඩු අයදුම්පත්"}},
+           {"value": "staff_training", "label": {"en": "Digital learning and staff training", "ta": "டிஜிட்டல் கற்றல் மற்றும் பணியாளர் பயிற்சி", "si": "ඩිජිටල් ඉගෙනීම සහ කාර්ය මණ්ඩල පුහුණුව"}},
+           {"value": "ai_services", "label": {"en": "AI-assisted government services", "ta": "செயற்கை நுண்ணறிவு உதவியுடனான அரச சேவைகள்", "si": "කෘත්‍රිම බුද්ධියේ සහාය ඇති රාජ්‍ය සේවා"}},
+           {"value": "multilingual_services", "label": {"en": "Multilingual digital services", "ta": "பன்மொழி டிஜிட்டல் சேவைகள்", "si": "බහුභාෂා ඩිජිටල් සේවා"}},
+           {"value": "other", "other": true, "label": {"en": "Other", "ta": "வேறு", "si": "වෙනත්"}}
+         ]},
+        {"key": "unified_system_importance", "type": "rating", "required": true, "scale": "importance",
+         "text": {"en": "How important is it to have a unified digital system connecting government offices?",
+                  "ta": "அரச அலுவலகங்களை இணைக்கும் ஒருங்கிணைந்த டிஜிட்டல் முறைமை இருப்பது எவ்வளவு முக்கியம்?",
+                  "si": "රජයේ කාර්යාල සම්බන්ධ කරන ඒකාබද්ධ ඩිජිටල් පද්ධතියක් තිබීම කොතරම් වැදගත්ද?"}},
+        {"key": "multilingual_importance", "type": "rating", "required": true, "scale": "importance",
+         "text": {"en": "How important is multilingual support in Tamil, Sinhala and English?",
+                  "ta": "தமிழ், சிங்களம், ஆங்கிலம் ஆகிய மொழிகளில் பன்மொழி ஆதரவு எவ்வளவு முக்கியம்?",
+                  "si": "දෙමළ, සිංහල සහ ඉංග්‍රීසි භාෂාවලින් බහුභාෂා සහාය කොතරම් වැදගත්ද?"}},
+        {"key": "goals_realistic", "type": "single", "required": true,
+         "text": {"en": "Do you think the proposed digital transformation goals are realistic and achievable?",
+                  "ta": "முன்மொழியப்பட்ட டிஜிட்டல் மாற்ற இலக்குகள் யதார்த்தமானவை, அடையக்கூடியவை என்று நீங்கள் நினைக்கிறீர்களா?",
+                  "si": "යෝජිත ඩිජිටල් පරිවර්තන ඉලක්ක යථාර්ථවාදී සහ ළඟා කර ගත හැකි යැයි ඔබ සිතනවාද?"},
+         "options": [
+           {"value": "yes", "label": {"en": "Yes", "ta": "ஆம்", "si": "ඔව්"}},
+           {"value": "mostly", "label": {"en": "Mostly", "ta": "பெரும்பாலும்", "si": "බොහෝ දුරට"}},
+           {"value": "partially", "label": {"en": "Partially", "ta": "பகுதியளவில்", "si": "අර්ධ වශයෙන්"}},
+           {"value": "no", "label": {"en": "No", "ta": "இல்லை", "si": "නැත"}},
+           {"value": "not_sure", "label": {"en": "Not sure", "ta": "உறுதியாகத் தெரியவில்லை", "si": "විශ්වාස නැත"}}
+         ]}
+      ]
+    },
+    {
+      "key": "C",
+      "title": {"en": "AI and Digital Trust", "ta": "செயற்கை நுண்ணறிவும் டிஜிட்டல் நம்பிக்கையும்", "si": "කෘත්‍රිම බුද්ධිය සහ ඩිජිටල් විශ්වාසය"},
+      "questions": [
+        {"key": "ai_comfort", "type": "single", "required": true,
+         "text": {"en": "How comfortable are you with the proposed use of AI in government services?",
+                  "ta": "அரச சேவைகளில் செயற்கை நுண்ணறிவைப் பயன்படுத்தும் முன்மொழிவு குறித்து நீங்கள் எவ்வளவு சௌகரியமாக உணர்கிறீர்கள்?",
+                  "si": "රාජ්‍ය සේවාවල කෘත්‍රිම බුද්ධිය භාවිත කිරීමේ යෝජනාව පිළිබඳව ඔබ කොතරම් සැපපහසුද?"},
+         "options": [
+           {"value": "human_final_decisions", "label": {"en": "Comfortable, if humans make all final decisions", "ta": "சௌகரியம், இறுதி முடிவுகள் அனைத்தையும் மனிதர்களே எடுத்தால்", "si": "සැපපහසුයි, සියලු අවසන් තීරණ මිනිසුන් ගන්නේ නම්"}},
+           {"value": "monitoring_transparency", "label": {"en": "Comfortable, with proper monitoring and transparency", "ta": "சௌகரியம், முறையான கண்காணிப்பும் வெளிப்படைத்தன்மையும் இருந்தால்", "si": "සැපපහසුයි, නිසි අධීක්ෂණයක් සහ විනිවිදභාවයක් ඇත්නම්"}},
+           {"value": "privacy_accuracy_concerns", "label": {"en": "I have concerns about privacy and accuracy", "ta": "தனியுரிமை மற்றும் துல்லியம் குறித்து எனக்குக் கவலைகள் உள்ளன", "si": "පෞද්ගලිකත්වය සහ නිරවද්‍යතාව පිළිබඳව මට කනස්සල්ලක් ඇත"}},
+           {"value": "prefer_no_ai", "label": {"en": "I prefer not to use AI in government services", "ta": "அரச சேவைகளில் செயற்கை நுண்ணறிவைப் பயன்படுத்தாமல் இருப்பதையே விரும்புகிறேன்", "si": "රාජ්‍ය සේවාවල කෘත්‍රිම බුද්ධිය භාවිත නොකිරීමට මම කැමැත්තෙමි"}},
+           {"value": "not_sure", "label": {"en": "Not sure", "ta": "உறுதியாகத் தெரியவில்லை", "si": "විශ්වාස නැත"}}
+         ]},
+        {"key": "ai_concerns", "type": "multiple", "required": true,
+         "text": {"en": "What concerns should be addressed before introducing AI-powered government services?",
+                  "ta": "செயற்கை நுண்ணறிவால் இயங்கும் அரச சேவைகளை அறிமுகப்படுத்துவதற்கு முன் எந்தக் கவலைகள் தீர்க்கப்பட வேண்டும்?",
+                  "si": "කෘත්‍රිම බුද්ධියෙන් ක්‍රියාත්මක වන රාජ්‍ය සේවා හඳුන්වා දීමට පෙර විසඳිය යුතු ගැටලු මොනවාද?"},
+         "description": {"en": "Select all that apply.", "ta": "பொருந்தும் அனைத்தையும் தெரிவுசெய்யவும்.", "si": "අදාළ සියල්ල තෝරන්න."},
+         "options": [
+           {"value": "personal_data_privacy", "label": {"en": "Personal data privacy", "ta": "தனிப்பட்ட தரவுகளின் தனியுரிமை", "si": "පුද්ගලික දත්තවල පෞද්ගලිකත්වය"}},
+           {"value": "incorrect_information", "label": {"en": "Incorrect AI-generated information", "ta": "செயற்கை நுண்ணறிவு உருவாக்கும் தவறான தகவல்கள்", "si": "කෘත්‍රිම බුද්ධිය මගින් ජනනය කරන වැරදි තොරතුරු"}},
+           {"value": "lack_transparency", "label": {"en": "Lack of transparency", "ta": "வெளிப்படைத்தன்மை இன்மை", "si": "විනිවිදභාවය නොමැතිකම"}},
+           {"value": "security_risks", "label": {"en": "Security risks", "ta": "பாதுகாப்பு அபாயங்கள்", "si": "ආරක්ෂක අවදානම්"}},
+           {"value": "overdependence", "label": {"en": "Overdependence on AI", "ta": "செயற்கை நுண்ணறிவில் அளவுக்கு மீறிய சார்பு", "si": "කෘත්‍රිම බුද්ධිය මත අධික ලෙස යැපීම"}},
+           {"value": "lack_human_supervision", "label": {"en": "Lack of human supervision", "ta": "மனித மேற்பார்வை இன்மை", "si": "මානව අධීක්ෂණය නොමැතිකම"}},
+           {"value": "language_accuracy", "label": {"en": "Language accuracy", "ta": "மொழித் துல்லியம்", "si": "භාෂා නිරවද්‍යතාව"}},
+           {"value": "other", "other": true, "label": {"en": "Other", "ta": "வேறு", "si": "වෙනත්"}}
+         ]}
+      ]
+    },
+    {
+      "key": "D",
+      "title": {"en": "Improvements and Recommendations", "ta": "மேம்பாடுகளும் பரிந்துரைகளும்", "si": "වැඩිදියුණු කිරීම් සහ නිර්දේශ"},
+      "description": {"en": "Your written ideas are the most valuable part of this consultation. Please share as much as you can.",
+                      "ta": "நீங்கள் எழுதும் கருத்துகளே இந்த ஆலோசனையின் மிகப் பெறுமதியான பகுதி. இயன்றவரை பகிர்ந்துகொள்ளுங்கள்.",
+                      "si": "ඔබ ලියන අදහස් මෙම උපදේශනයේ වටිනාම කොටසයි. හැකි තරම් බෙදා ගන්න."},
+      "questions": [
+        {"key": "missing_feature", "type": "textarea", "required": false,
+         "text": {"en": "What important feature or digital service is missing from the proposed plan?",
+                  "ta": "முன்மொழியப்பட்ட திட்டத்தில் விடுபட்டுள்ள முக்கியமான அம்சம் அல்லது டிஜிட்டல் சேவை எது?",
+                  "si": "යෝජිත සැලැස්මෙහි අඩංගු නොවන වැදගත් අංගය හෝ ඩිජිටල් සේවාව කුමක්ද?"}},
+        {"key": "digitise_first", "type": "textarea", "required": false,
+         "text": {"en": "What existing government process should be digitised first?",
+                  "ta": "தற்போதுள்ள எந்த அரச செயல்முறை முதலில் டிஜிட்டல் மயமாக்கப்பட வேண்டும்?",
+                  "si": "මුලින්ම ඩිජිටල්කරණය කළ යුතු පවතින රාජ්‍ය ක්‍රියාවලිය කුමක්ද?"}},
+        {"key": "implementation_risks", "type": "textarea", "required": false,
+         "text": {"en": "What problems or risks should the government consider before implementing this plan?",
+                  "ta": "இத்திட்டத்தை நடைமுறைப்படுத்துவதற்கு முன் அரசாங்கம் எந்தப் பிரச்சினைகள் அல்லது அபாயங்களைக் கருத்திற்கொள்ள வேண்டும்?",
+                  "si": "මෙම සැලැස්ම ක්‍රියාත්මක කිරීමට පෙර රජය සලකා බැලිය යුතු ගැටලු හෝ අවදානම් මොනවාද?"}},
+        {"key": "main_recommendation", "type": "textarea", "required": false,
+         "text": {"en": "What is your most important recommendation for improving Digital Ambition 2027?",
+                  "ta": "Digital Ambition 2027 ஐ மேம்படுத்துவதற்கான உங்களின் மிக முக்கியமான பரிந்துரை என்ன?",
+                  "si": "Digital Ambition 2027 වැඩිදියුණු කිරීම සඳහා ඔබේ වැදගත්ම නිර්දේශය කුමක්ද?"}}
+      ]
+    },
+    {
+      "key": "E",
+      "title": {"en": "Overall Evaluation", "ta": "ஒட்டுமொத்த மதிப்பீடு", "si": "සමස්ත ඇගයීම"},
+      "questions": [
+        {"key": "overall_rating", "type": "rating", "required": true, "scale": "quality",
+         "text": {"en": "Overall, how would you rate the proposed Digital Ambition 2027 plan?",
+                  "ta": "ஒட்டுமொத்தமாக, முன்மொழியப்பட்ட Digital Ambition 2027 திட்டத்தை எவ்வாறு மதிப்பிடுவீர்கள்?",
+                  "si": "සමස්තයක් ලෙස, යෝජිත Digital Ambition 2027 සැලැස්ම ඔබ ඇගයීමට ලක් කරන්නේ කෙසේද?"}},
+        {"key": "support_level", "type": "single", "required": true,
+         "text": {"en": "Would you support the implementation of this digital transformation roadmap?",
+                  "ta": "இந்த டிஜிட்டல் மாற்ற வழிவரைபடத்தை நடைமுறைப்படுத்துவதை நீங்கள் ஆதரிப்பீர்களா?",
+                  "si": "මෙම ඩිජිටල් පරිවර්තන මාර්ග සිතියම ක්‍රියාත්මක කිරීමට ඔබ සහාය දක්වනවාද?"},
+         "options": [
+           {"value": "strongly_support", "label": {"en": "Strongly support", "ta": "வலுவாக ஆதரிக்கிறேன்", "si": "දැඩිව සහාය දක්වමි"}},
+           {"value": "support", "label": {"en": "Support", "ta": "ஆதரிக்கிறேன்", "si": "සහාය දක්වමි"}},
+           {"value": "neutral", "label": {"en": "Neutral", "ta": "நடுநிலை", "si": "මධ්‍යස්ථයි"}},
+           {"value": "oppose", "label": {"en": "Oppose", "ta": "எதிர்க்கிறேன்", "si": "විරුද්ධ වෙමි"}},
+           {"value": "strongly_oppose", "label": {"en": "Strongly oppose", "ta": "வலுவாக எதிர்க்கிறேன்", "si": "දැඩිව විරුද්ධ වෙමි"}},
+           {"value": "need_more_information", "label": {"en": "Need more information", "ta": "மேலும் தகவல் தேவை", "si": "තවත් තොරතුරු අවශ්‍යයි"}}
+         ]},
+        {"key": "additional_comments", "type": "textarea", "required": false,
+         "text": {"en": "Is there anything else you would like to share?",
+                  "ta": "நீங்கள் பகிர விரும்பும் வேறு ஏதேனும் விடயம் உள்ளதா?",
+                  "si": "ඔබට බෙදා ගැනීමට අවශ්‍ය වෙනත් කිසිවක් තිබේද?"}}
+      ]
+    }
+  ]
+}
